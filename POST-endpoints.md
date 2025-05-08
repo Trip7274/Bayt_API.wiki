@@ -31,3 +31,12 @@ Takes: `Dictionary<string, string>`
 If the dictionary contains less than one elements, will return a 400 status code.
 
 Updates the live config and returns a 204 status code.
+
+---
+
+# updateLiveConfigs
+Takes: None
+
+Returns: 204 Status Code
+
+Updates the live (in-memory) configuration from the in-disk file.
