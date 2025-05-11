@@ -1,6 +1,6 @@
 This page uses `jsonc` comments only to provide data-types in-line, so the comments won't be in the actual responses. The comments specify the internal C# type. The C# type is added to provide an idea of what the limits are (for type-safe languages) and whether you should expect decimals (as in floats). If a type ends in `?`, it may be null. (e.g, `float?`)
 
-All paths are relative to `/api/v0/`.
+All paths are relative to `/api/v$ApiVersion/` (e.g, `/api/v0/`).
 
 Bayt currently has 4 GET endpoints:
 
@@ -46,12 +46,23 @@ Returns: `Dictionary<string, dynamic>`
 ---
 
 # getStats
-Description: Get all the current system stats. Will be split up in the future.
+Description: Get a selection or all the current system stats.
 
 Takes:
-- None
+- Optional `Dictionary<string, List<string>>`, formatted like this:
+	```jsonc
+	// Content-Type: "application/json"
+	{
+		"Stats": ["Meta", "System", "CPU", "GPU", "Memory", "Mounts"] // You can pick and choose any
+	}
+	```
+	- `"All"` or the absence of any body can be used as a shorthand for all stats. (Content-Type is unnecessary if the body is empty)
+	- Do note that `"GPU"` is relatively quite time-expensive. 
+Efforts to improve this may be made in the future, but aren't the focus at the moment as it only adds ~400ms.
+	- Unrecognized stats will simply be returned as: `{ "$BadStat": [{}] }`
+	- Invalid JSON will be considered as `"All"`
 
-Returns: 6 Nested Dictionaries (`Dictionary<string, Dictionary<string, dynamic>>`), which are:
+Returns: Up to 6 nested dictionaries (`Dictionary<string, Dictionary<string, dynamic>>`), which are:
 1. "Meta": (Contains meta info about the API server or its general configuration)
 	```jsonc
 	[{
@@ -84,7 +95,7 @@ Returns: 6 Nested Dictionaries (`Dictionary<string, Dictionary<string, dynamic>>
 	- "KernelVersion": The kernel's release as reported by `uname -r`.
 	- "KernelArch": The kernel/machine's architecture as reported by `uname -m`
 
-1. "CPU": (Contains CPU stats) [Fetched by: [getCpu.sh](https://github.com/Trip7274/Bayt_API/blob/main/Bayt_API/scripts/getCpu.sh)]
+1. "CPU": [Fetched by: [getCpu.sh](https://github.com/Trip7274/Bayt_API/blob/main/Bayt_API/scripts/getCpu.sh)]
 	```jsonc
 	[{
 		"Name": "AMD Ryzen 5 7600X 6-Core Processor",
@@ -98,7 +109,7 @@ Returns: 6 Nested Dictionaries (`Dictionary<string, Dictionary<string, dynamic>>
 	- "CoreCount": Amount of Physical CPU cores.
 	- "ThreadCount": Amount of logical CPU cores (threads).
 
-1. "GPU": (Array with as many elements as there are GPUs in the user's system, contains GPU stats) [Fetched by [getGpu.sh](https://github.com/Trip7274/Bayt_API/blob/main/Bayt_API/scripts/getGpu.sh)]
+1. "GPU": (Array with as many elements as there are GPUs in the user's system) [Fetched by [getGpu.sh](https://github.com/Trip7274/Bayt_API/blob/main/Bayt_API/scripts/getGpu.sh)]
 	```jsonc
 	[{
 		"Name": "NVIDIA GeForce RTX 4070 Ti", // String?
@@ -125,7 +136,7 @@ Returns: 6 Nested Dictionaries (`Dictionary<string, Dictionary<string, dynamic>>
 	- "Brand": Either "AMD", "Intel", or "NVIDIA", denoting the manufacturer of the GPU. Use this to judge what fields will be null and what won't be.
 	- "IsMissing": Boolean that flags if there was an error preventing the fetching of other GPU stats. **Should be checked before expecting any other data to be available**
 
-1. "Memory": (RAM stats) [Fetched by [getMem.sh](https://github.com/Trip7274/Bayt_API/blob/main/Bayt_API/scripts/getMem.sh)]
+1. "Memory": [Fetched by [getMem.sh](https://github.com/Trip7274/Bayt_API/blob/main/Bayt_API/scripts/getMem.sh)]
 	```jsonc
 	[{
 		"AvailableMemoryBytes": 20398158643, // ulong
@@ -134,9 +145,9 @@ Returns: 6 Nested Dictionaries (`Dictionary<string, Dictionary<string, dynamic>>
 		"PercUsed": "37"
 	}]
 	```
-	- "AvailableMemoryBytes": This is computed from the two other values, `TotalMemory - UsedMemory`. ["Available memory" should not be confused with "Free memory", though!](https://www.linuxatemyram.com/)
+	- ["Available memory" should not be confused with "Free memory"](https://www.linuxatemyram.com/)
 
-1. "Mounts": (Array with as many elements as there are watched mounts in the configuration, contains mount stats)
+1. "Mounts": (Array with as many elements as there are watched mounts in the configuration)
 	```jsonc
 	[{
 		"DeviceName": "Lexar SSD NM790 4TB", // String?
