@@ -142,7 +142,7 @@ Returns: Up to 6 nested dictionaries (`Dictionary<string, Dictionary<string, dyn
 		"AvailableMemoryBytes": 20398158643, // ulong
 		"UsedMemoryBytes": 12309338522, // ulong
 		"TotalMemoryBytes": 32707497165, // ulong
-		"PercUsed": "37"
+		"PercUsed": 37 // byte
 	}]
 	```
 	- ["Available memory" should not be confused with "Free memory"](https://www.linuxatemyram.com/)
