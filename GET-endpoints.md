@@ -84,14 +84,14 @@ Returns: Up to 6 nested dictionaries (`Dictionary<string, Dictionary<string, dyn
 	```jsonc
 	[{
 		"Hostname": "Trips-PC",
-		"DistroName": "CachyOS",
+		"Distroname": "CachyOS",
 		"KernelName": "Linux",
 		"KernelVersion": "6.15.0-rc5-1-cachyos-rc",
 		"KernelArch": "x86_64"
 	}]
 	```
 	- "Hostname": The hostname the user's machine reports using `uname -n`.
-	- "DistroName": The user's distro name as reported by [getSys.sh](https://github.com/Trip7274/Bayt_API/blob/main/Bayt_API/scripts/getSys.sh).
+	- "Distroname": The user's distro name as reported by [getSys.sh](https://github.com/Trip7274/Bayt_API/blob/main/Bayt_API/scripts/getSys.sh).
 	- "KernelName": The kernel name as reported by `uname -s`.
 	- "KernelVersion": The kernel's release as reported by `uname -r`.
 	- "KernelArch": The kernel/machine's architecture as reported by `uname -m`
@@ -155,7 +155,7 @@ Returns: Up to 6 nested dictionaries (`Dictionary<string, Dictionary<string, dyn
 		"MountPoint": "/", // String
 		"MountName": "Root Partition", // String
 		"DevicePath": "/dev/nvme1n1p3", // String?
-		"Filesystem": "btrfs", // String?
+		"FileSystem": "btrfs", // String?
 
 		"IsMissing": false, // Boolean
 
