@@ -49,6 +49,7 @@ Returns: `Dictionary<string, dynamic>`
 Description: Get a selection or all the current system stats.
 
 Takes:
+(This will be changed in the future)
 - Optional `Dictionary<string, List<string>>`, formatted like this:
 	```jsonc
 	// Content-Type: "application/json"
@@ -116,10 +117,10 @@ Returns: Up to 6 nested dictionaries (`Dictionary<string, Dictionary<string, dyn
 		"Brand": "NVIDIA", // String
 		"IsMissing": false, // Boolean
 
-		"OverallUtilPerc": 25, // float? until the last one
-		"VramUtilPerc": 7,
-		"VramTotalBytes": null,
-		"VramUsedBytes": null,
+		"OverallUtilPerc": 29, // float? unless otherwise
+		"VramUtilPerc": 14,
+		"VramTotalBytes": 12878610432, // ulong?
+		"VramUsedBytes": 2302672896, // ulong?
 		"EncoderUtilPerc": 0,
 		"DecoderUtilPerc": 0,
 		"VideoEnhanceUtilPerc": null,
@@ -186,26 +187,26 @@ Returns: Up to 6 nested dictionaries (`Dictionary<string, Dictionary<string, dyn
 Example full output:
 ```json
 {
-	"Meta": 
+	"Meta":
 	[{
 		"Version": "0.5.7",
 		"ApiVersion": 0,
-		"LastUpdate": "2025-05-08T16:00:50.0969038Z",
-		"NextUpdate": "2025-05-08T16:00:55.0969038Z",
-		"DelaySec": 5
+		"LastUpdate": "2025-05-17T22:51:55.4444401Z",
+		"NextUpdate": "2025-05-17T22:51:55.4444401Z",
+		"DelaySec": 0
 	}],
-	"System": 
+	"System":
 	[{
 		"Hostname": "Trips-PC",
-		"DistroName": "CachyOS",
+		"Distroname": "CachyOS",
 		"KernelName": "Linux",
-		"KernelVersion": "6.15.0-rc5-1-cachyos-rc",
+		"KernelVersion": "6.15.0-rc6-1-cachyos-rc",
 		"KernelArch": "x86_64"
 	}],
-	"CPU": 
+	"CPU":
 	[{
 		"Name": "AMD Ryzen 5 7600X 6-Core Processor",
-		"UtilPerc": 24.6,
+		"UtilPerc": 18.7109,
 		"CoreCount": 6,
 		"ThreadCount": 12
 	}],
@@ -214,55 +215,55 @@ Example full output:
 		"Name": "NVIDIA GeForce RTX 4070 Ti",
 		"Brand": "NVIDIA",
 		"IsMissing": false,
-		"OverallUtilPerc": 16,
-		"VramUtilPerc": 6,
-		"VramTotalBytes": null,
-		"VramUsedBytes": null,
+		"GraphicsUtilPerc": 29,
+		"VramUtilPerc": 14,
+		"VramTotalBytes": 12878610432,
+		"VramUsedBytes": 2302672896,
 		"EncoderUtilPerc": 0,
 		"DecoderUtilPerc": 0,
 		"VideoEnhanceUtilPerc": null,
-		"GraphicsFrequencyMHz": 1260,
-		"EncoderDecoderFrequencyMHz": 1890,
-		"PowerUseWatts": 39.24,
-		"TemperatureC": 42
+		"GraphicsFrequency": 2115,
+		"EncDecFrequency": 1890,
+		"PowerUse": 46.59,
+		"TemperatureC": 51
 	},
 	{
 		"Name": "AMD Radeon Graphics",
 		"Brand": "AMD",
 		"IsMissing": false,
-		"OverallUtilPerc": 7,
+		"GraphicsUtilPerc": 0,
 		"VramUtilPerc": 2.9296875,
-		"VramTotalBytes": 536870900,
+		"VramTotalBytes": 536870912,
 		"VramUsedBytes": 15728640,
 		"EncoderUtilPerc": 0,
 		"DecoderUtilPerc": null,
 		"VideoEnhanceUtilPerc": null,
-		"GraphicsFrequencyMHz": 2200,
-		"EncoderDecoderFrequencyMHz": null,
-		"PowerUseWatts": 53,
-		"TemperatureC": 47
+		"GraphicsFrequency": 2200,
+		"EncDecFrequency": null,
+		"PowerUse": 14,
+		"TemperatureC": 66
 	}],
-	"Memory": 
+	"Memory":
 	[{
-		"AvailableMemoryBytes": 19509280768,
-		"UsedMemoryBytes": 13198216397,
-		"TotalMemoryBytes": 32707497165,
-		"PercUsed": "40"
+		"TotalMemory": 32707473408,
+		"UsedMemory": 6353399808,
+		"AvailableMemory": 19738890240,
+		"UsedMemoryPercent": 19
 	}],
 	"Mounts": 
 	[{
 		"DeviceName": "Lexar SSD NM790 4TB",
 		"MountPoint": "/",
 		"MountName": "Root Partition",
-		"DevicePath": "/dev/nvme1n1p3",
-		"Filesystem": "btrfs",
+		"DevicePath": "/dev/nvme0n1p3",
+		"FileSystem": "btrfs",
 		"IsMissing": false,
-		"UsedDiskBytes": 89374973952,
-		"FreeDiskBytes": 179059433472,
-		"TotalDiskBytes": 268434407424,
-		"PercUsed": 33,
+		"TotalSize": 268434407424,
+		"FreeSize": 156394438656,
+		"UsedSize": 112039968768,
+		"UsedSizePercent": 41,
 		"TemperatureLabel": "Composite",
-		"TemperatureC": 43.85,
+		"TemperatureC": 47.85,
 		"TemperatureMinC": -273.15,
 		"TemperatureMaxC": 89.85,
 		"TemperatureCritC": 94.85
